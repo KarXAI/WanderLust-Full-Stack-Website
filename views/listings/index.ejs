@@ -1,0 +1,233 @@
+<% layout('./layouts/boilerplate') -%>
+<%= success %> 
+  <style>
+    #filters{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter{
+      text-align: center;
+      margin-right: 2rem;
+      margin-top: 2rem;
+      opacity: 0.7;
+      transition: all 0.3s ease;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+    }
+
+    .filter:hover{
+      opacity: 1;
+      cursor: pointer;
+      background-color: #f8f9fa;
+    }
+
+    .filter.active {
+      opacity: 1;
+      background-color: #fe424d;
+      color: white;
+    }
+
+    .filter p {
+      margin: 0.5rem 0 0 0;
+      font-size: 0.8rem;
+    }
+
+    .tax-info{
+      display: none;
+    }
+
+    .tax-toggle{
+      margin-left: 5rem;
+      border: 1px solid #111;
+      border-radius: 1rem;
+      height: 3.5rem;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tax-toggle .form-check {
+      display: flex;
+      align-items: center;
+      margin: 0;
+    }
+
+    .tax-toggle .form-check-input {
+      margin-right: 0.5rem;
+      margin-top: 0;
+    }
+
+    .tax-toggle .form-check-label {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .search-results-info {
+      background-color: #f8f9fa;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-left: 4px solid #fe424d;
+    }
+
+    .clear-search-btn {
+      background-color: #6c757d;
+      color: white;
+      border: none;
+      border-radius: 0.25rem;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.875rem;
+      margin-left: 0.5rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .clear-search-btn:hover {
+      background-color: #5a6268;
+      color: white;
+      text-decoration: none;
+    }
+
+  </style>
+
+  <body>
+    <div id="filters">
+      <div class="filter <%= selectedCategory === 'all' ? 'active' : '' %>" data-category="all">
+        <div>
+        <i class="fa-solid fa-list"></i>
+        </div>
+        <p>All</p>
+      </div>
+      <div class="filter <%= selectedCategory === 'Trending' ? 'active' : '' %>" data-category="Trending">
+        <div>
+        <i class="fa-solid fa-fire"></i>
+        </div>
+        <p>Trending</p>
+      </div>
+      <div class="filter <%= selectedCategory === 'Rooms' ? 'active' : '' %>" data-category="Rooms">
+        <div>
+        <i class="fa-solid fa-bed"></i>
+        </div>
+        <p>Rooms</p>
+      </div>
+      <div class="filter <%= selectedCategory === 'Iconic Citites' ? 'active' : '' %>" data-category="Iconic Citites">
+        <div>
+        <i class="fa-solid fa-building"></i>
+        </div>
+        <p>Iconic Citites</p>
+      </div>
+      <div class="filter <%= selectedCategory === 'Mountains' ? 'active' : '' %>" data-category="Mountains">
+        <div>
+       <i class="fa-solid fa-mountain"></i>
+        </div>
+        <p>Mountains</p>
+      </div>
+        <div class="filter <%= selectedCategory === 'Castles' ? 'active' : '' %>" data-category="Castles">
+        <div>
+       <i class="fa-brands fa-fort-awesome"></i>
+        </div>
+        <p>Castles</p>
+      </div>
+      <div class="filter <%= selectedCategory === 'Arctic' ? 'active' : '' %>" data-category="Arctic">
+        <div>
+        <i class="fa-regular fa-snowflake"></i>
+        </div>
+        <p>Arctic</p>
+      </div>
+       <div class="filter <%= selectedCategory === 'Camping' ? 'active' : '' %>" data-category="Camping">
+        <div>
+         <i class="fa-solid fa-campground"></i>
+        </div>
+        <p>Camping</p>
+      </div>
+      <div class="filter <%= selectedCategory === 'Farms' ? 'active' : '' %>" data-category="Farms">
+        <div>
+         <i class="fa-solid fa-cow"></i>
+        </div>
+        <p>Farms</p>
+      </div>
+      
+      <div class="tax-toggle">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+          <label class="form-check-label" for="switchCheckDefault">Display after total taxes</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Results Info -->
+    <% if (searchQuery && searchQuery.trim() !== '') { %>
+    <div class="search-results-info">
+      <h5><i class="fa-solid fa-magnifying-glass"></i> Search Results for "<%= searchQuery %>"</h5>
+      <p class="mb-2">Found <%= allListings.length %> listing<%= allListings.length !== 1 ? 's' : '' %> matching your search.</p>
+      <a href="/listings" class="clear-search-btn">
+        <i class="fa-solid fa-times"></i> Clear Search
+      </a>
+    </div>
+    <% } %>
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <% for(let listing of allListings) { %>
+      <a href="/listings/<%=listing._id%>" class="listing-link">
+    <div class="card col listing-card"><img src="<%= listing.image.transformedUrl || listing.image.url %>" class="card-img-top" style="height: 20rem;" alt="listing_image">
+        <div class="card-img-overlay"><%=listing.title%></div>
+      <div class="card-body">
+      <p class="card-text">
+        <%=listing.title%> <br>
+        &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "0" %> / night
+        <i class="tax-info"> &nbsp; &nbsp;+18% GST</i>
+      </p>
+      </div>
+    </div>
+    </a>
+    <% } %>
+    </div>
+
+    <script>
+      // Add click event listeners to all filter elements
+      document.addEventListener('DOMContentLoaded', function() {
+        const filters = document.querySelectorAll('.filter');
+        
+        filters.forEach(filter => {
+          filter.addEventListener('click', function() {
+            const category = this.getAttribute('data-category');
+            
+            // Update URL with category parameter while preserving search query
+            const url = new URL(window.location);
+            if (category === 'all') {
+              url.searchParams.delete('category');
+            } else {
+              url.searchParams.set('category', category);
+            }
+            
+            // Navigate to the new URL
+            window.location.href = url.toString();
+          });
+        });
+      });
+    </script>
+  </body>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      let taxSwitch = document.getElementById("switchCheckDefault");
+      
+      if (taxSwitch) {
+        taxSwitch.addEventListener("click", function() {
+          let taxInfo = document.getElementsByClassName("tax-info");
+          
+          for(let info of taxInfo) {
+            if(info.style.display !== "inline") {
+              info.style.display = "inline";
+            } else {
+              info.style.display = "none";
+            }
+          }
+        });
+      }
+    });
+  </script>

@@ -1,0 +1,118 @@
+<% layout('./layouts/boilerplate') -%>
+  <div class="row  mt-4">
+    <div class="col-8 offset-2">
+      <h3>Edit your Listing</h3>
+      <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input 
+            name="listing[title]" 
+            id="title" 
+            value="<%= listing.title %>" 
+            type="text" 
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">
+          Looks Good!
+        </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea 
+            name="listing[description]" 
+            id="description" 
+            class="form-control"
+            rows="3"><%=listing.description%></textarea>
+        </div>
+
+        <div class="mb-3">
+          <p>Original Listing image</p>
+          <img src="<%= originalImageUrl %>" alt="Original listing image" style="max-width: 250px; max-height: 300px; object-fit: cover; border-radius: 0.5rem; border: 1px solid #ddd;">
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-label">Upload New Image</label>
+          <input 
+            name="listing[image]" 
+            id="image"
+            type="file" 
+            required
+            class="form-control"
+          />
+          <div class="invalid-feedback">
+        image should be valid.
+          </div>
+        </div>
+
+        <div class="row">
+
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price</label>
+          <input 
+            name="listing[price]" 
+            id="price"
+            value="<%= listing.price %>" 
+            type="number" 
+            required
+            class="form-control"
+          />
+          <div class="invalid-feedback">
+          price should be valid.
+          </div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">Country</label>
+          <input 
+            name="listing[country]" 
+            id="country"
+            value="<%= listing.country %>" 
+            type="text" 
+            required
+            class="form-control"
+          />
+          <div class="invalid-feedback">
+          country should be valid.
+        </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input 
+            name="listing[location]" 
+            id="location"
+            required
+            value="<%= listing.location %>" 
+            type="text" 
+            class="form-control"
+          />
+          <div class="invalid-feedback">
+          location should be valid.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="category" class="form-label">Category</label>
+          <select required name="listing[category]" id="category" class="form-control">
+            <option value="">Select a category</option>
+            <option value="Trending" <%= listing.category === 'Trending' ? 'selected' : '' %>>Trending</option>
+            <option value="Rooms" <%= listing.category === 'Rooms' ? 'selected' : '' %>>Rooms</option>
+            <option value="Iconic Citites" <%= listing.category === 'Iconic Citites' ? 'selected' : '' %>>Iconic Citites</option>
+            <option value="Mountains" <%= listing.category === 'Mountains' ? 'selected' : '' %>>Mountains</option>
+            <option value="Castles" <%= listing.category === 'Castles' ? 'selected' : '' %>>Castles</option>
+            <option value="Arctic" <%= listing.category === 'Arctic' ? 'selected' : '' %>>Arctic</option>
+            <option value="Camping" <%= listing.category === 'Camping' ? 'selected' : '' %>>Camping</option>
+            <option value="Farms" <%= listing.category === 'Farms' ? 'selected' : '' %>>Farms</option>
+          </select>
+          <div class="invalid-feedback">
+            Please select a category.
+          </div>
+        </div>
+
+        <button class="btn btn-dark add-btn">Edit</button>
+      </form>
+    </div>
+  </div>
