@@ -1,0 +1,11 @@
+# Validation idea: User controller
+
+- Source: `controller/user.js`
+- Focus: renders dedicated signup and login templates.
+- Context: Use this note to pick a focused manual or automated validation target.
+- Guardrail: preserve the current WanderLust behavior unless the change is an intentional improvement.
+
+Suggested check:
+Review `controller/user.js` and confirm this note still matches the implementation before editing nearby code.
+
+Note id: 051
